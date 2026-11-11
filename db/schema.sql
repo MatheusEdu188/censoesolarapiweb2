@@ -39,3 +39,4 @@ CREATE TABLE IF NOT EXISTS tb_usuario (
     cpf VARCHAR(11) NOT NULL UNIQUE,
     nascimento DATE NOT NULL
 );
+ 

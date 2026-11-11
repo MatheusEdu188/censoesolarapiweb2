@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 from Service.instituicaoEnsinoService import InstituicaoEnsinoService
 
 from helpers.loggers import logger
@@ -6,10 +7,17 @@ from helpers.loggers import logger
 from flask import request, Blueprint
 
 from Model.instituicaoEnsino import InstituicaoEnsino
+=======
+from flask import Blueprint, request
+
+from models.instituicaoEnsino import InstituicaoEnsino
+from services.instituicaoEnsinoService import InstituicaoEnsinoService
+>>>>>>> ef06060 (feat: initial commit)
 
 
 
 
+<<<<<<< HEAD
 
 
 instituicao_ensino_bp = Blueprint(
@@ -35,11 +43,18 @@ def getAllInstituicoes():
 
     logger.info("Listando os bagui das instituicoes")
     return resultado, 200
+=======
+instituicao_bp = Blueprint("instituicao", __name__)
+@instituicao_bp.get("/instituicoesEnsino")
+def getAllInstituicoes():
+    return InstituicaoEnsinoService().getAll(), 200
+>>>>>>> ef06060 (feat: initial commit)
 
 
 
 
 
+<<<<<<< HEAD
 
 
 
@@ -55,6 +70,11 @@ def getByCoEntidadeInstituicoes(id):
 
     logger.info(f"Buscando instituicao")
     return instituicao, 200
+=======
+@instituicao_bp.get("/instituicoesEnsino/<int:id>")
+def getByCoEntidadeInstituicoes(id):
+    return InstituicaoEnsinoService().getById(id), 200
+>>>>>>> ef06060 (feat: initial commit)
 
 
 
@@ -62,6 +82,7 @@ def getByCoEntidadeInstituicoes(id):
 
 
 
+<<<<<<< HEAD
 @instituicao_ensino_bp.post("")
 def postInstituicoes():
 
@@ -77,12 +98,35 @@ def postInstituicoes():
 
     logger.info("Adicionando instituicao")
     return instituicao, 201
+=======
+@instituicao_bp.post("/instituicoesEnsino")
+def postInstituicoes():
+    dados = request.json
+
+    instituicao = InstituicaoEnsino(**dados)
+
+    instituicao_inserida_dict = InstituicaoEnsinoService().insert(instituicao)
+
+    return instituicao_inserida_dict, 201
+
+
+
+
+@instituicao_bp.put("/instituicoesEnsino")
+def putInstituicoes():
+    dados = request.json
+
+    instituicao = InstituicaoEnsino(**dados)
+
+    return InstituicaoEnsinoService().update(instituicao), 200
+>>>>>>> ef06060 (feat: initial commit)
 
 
 
 
 
 
+<<<<<<< HEAD
 
 
 @instituicao_ensino_bp.put("/<int:id>")
@@ -121,3 +165,12 @@ def deleteInstituicoes(id):
 
     logger.info(f"Deletando instituicao: {id}")
     return {"message": f"Instituição de ensino de id {id} deletada com sucesso"}, 200
+=======
+@instituicao_bp.delete("/instituicoesEnsino/")
+def deleteInstituicoes():
+    dados = request.json
+
+    instituicao = InstituicaoEnsino(**dados)
+
+    return InstituicaoEnsinoService().delete(instituicao), 200
+>>>>>>> ef06060 (feat: initial commit)
