@@ -1,20 +1,19 @@
-import sqlite3
 import os
+
+import psycopg2
 from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE = os.getenv("DATABASE")#"censoescolar.db" posso colocar de valor padrão dps, mas fica paia
-
-
 def get_db_connection():
-    conn = None
+    password = os.getenv("DB_PASSWORD")
+    if not password:
+        raise RuntimeError("A variável de ambiente DB_PASSWORD não foi definida.")
 
-    try:
-        conn = sqlite3.connect(DATABASE)
-        print("Conectou!")
-
-    except sqlite3.Error as e:
-        print(f"Erro ao conectar no DATABASE: {e}")
-
-    return conn
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST", "localhost"),
+        database=os.getenv("DB_NAME", "censoescolar"),
+        user=os.getenv("DB_USER", "postgres"),
+        password=password,
+        port=os.getenv("DB_PORT", "5435"),
+    )

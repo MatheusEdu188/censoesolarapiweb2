@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import argparse
 import csv
 from decimal import Decimal, InvalidOperation
@@ -117,7 +116,11 @@ def _record_values(record, row_number):
 
     for field in ("no_mesorregiao", "no_microrregiao", "no_regiao"):
         value = record.get(field)
-        values[field] = str(value).strip() if value is not None and str(value).strip() else None
+        values[field] = (
+            str(value).strip()
+            if value is not None and str(value).strip()
+            else None
+        )
 
     return tuple(values.get(field) for field in DATA_COLUMNS)
 
@@ -131,7 +134,7 @@ def _insert_batch(cursor, records):
             qt_mat_bas, qt_mat_inf, qt_mat_fund, qt_mat_med, qt_mat_prof,
             qt_mat_eja, qt_mat_esp
         ) VALUES %s
-        ON CONFLICT (co_entidade) DO NOTHING
+        ON CONFLICT (co_entidade, nu_ano_censo) DO NOTHING
         RETURNING co_entidade
     """
     inserted = execute_values(
@@ -162,7 +165,9 @@ def initialize_database(data_file=None):
 
                 if source_path is not None:
                     batch = []
-                    for row_number, record in enumerate(_read_source(source_path), start=1):
+                    for row_number, record in enumerate(
+                        _read_source(source_path), start=1
+                    ):
                         batch.append(_record_values(record, row_number))
                         if len(batch) == 1000:
                             total_source += len(batch)
@@ -185,11 +190,16 @@ def initialize_database(data_file=None):
     else:
         print(f"Registros lidos da fonte: {total_source}")
         print(f"Registros inseridos: {total_inserted}")
-        print(f"Registros ignorados por co_entidade duplicado: {total_source - total_inserted}")
+        print(
+            "Registros ignorados por instituição/ano duplicados: "
+            f"{total_source - total_inserted}"
+        )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Inicializa o schema PostgreSQL do CensoEscolarAPI.")
+    parser = argparse.ArgumentParser(
+        description="Inicializa o schema PostgreSQL do CensoEscolarAPI."
+    )
     parser.add_argument(
         "--data-file",
         help="Arquivo CSV ou JSON da fonte original para carga idempotente.",
@@ -200,27 +210,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-=======
-import sqlite3
-
-connection = None
-
-try:
-    connection = sqlite3.connect('./censoescolar.db')
-    
-    with open('./db/schema.sql') as file:
-        connection.executescript(file.read())
-        
-except sqlite3.Error as e:
-    print(f"SQLite throws a Exception: {e}")
-
-finally:
-    if connection is not None:    
-        connection.close()
-
-
-
-  
-
-
->>>>>>> ef06060 (feat: initial commit)
