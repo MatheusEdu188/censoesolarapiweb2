@@ -1,9 +1,9 @@
 from flask_restful import Api
 
-from controllers.indexController import IndexResource, HealthResource
-from controllers.instituicaoEnsinoController import InstituicoesResource, InstituicaoResource
-from controllers.InstituicaoEnsinoCursosController import InstituicaoEnsinoCursosController, InstituicaoEnsinoCursoController
-from controllers.indicadoresController import IndicadoresResource, MunicipioResumoResource
+from controllers.index_controller import IndexResource, HealthResource
+from controllers.instituicao_ensino_controller import InstituicoesResource, InstituicaoResource
+from controllers.instituicao_ensino_cursos_controller import InstituicaoEnsinoCursosController, InstituicaoEnsinoCursoController
+from controllers.indicadores_controller import IndicadoresResource, MunicipioResumoResource
 
 api = Api(prefix='/v1')
 api.add_resource(IndexResource, "/")

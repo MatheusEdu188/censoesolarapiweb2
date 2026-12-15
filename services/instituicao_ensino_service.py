@@ -1,15 +1,19 @@
 
-from repositories.instituicoesEnsinoRepository import InstituicaoEnsinoRepository
-from models.instituicaoEnsino import InstituicaoEnsinoResponseSchema
+from repositories.instituicoes_ensino_repository import InstituicaoEnsinoRepository
+from models.instituicao_ensino import InstituicaoEnsinoResponseSchema
 
 
 class InstituicaoEnsinoService:
 
     def __init__(self):
         self.repository = InstituicaoEnsinoRepository()
-
         self.output_schema = InstituicaoEnsinoResponseSchema()
         self.output_many_schema = InstituicaoEnsinoResponseSchema(many=True)
+
+    def _serialize(self, instituicao):
+        if instituicao is None:
+            return None
+        return self.output_schema.dump(instituicao)
 
     def getAll(self, page=1, per_page=10):
         lista = self.repository.findAll(page, per_page)
@@ -22,33 +26,17 @@ class InstituicaoEnsinoService:
             }
         }
 
-    def insert(self, dados):
-        instituicao = self.repository.insert(dados)
-
-        if instituicao is None:
-            return None
-
-        return self.output_schema.dump(instituicao)
-
     def getById(self, id):
-        instituicao = self.repository.findById(id)
+        return self._serialize(self.repository.findById(id))
 
-        if instituicao is None:
-            return None
-
-        return self.output_schema.dump(instituicao)
+    def insert(self, dados):
+        return self._serialize(self.repository.insert(dados))
 
     def update(self, id, dados):
-        instituicao = self.repository.update(id, dados)
-
-        if instituicao is None:
-            return None
-
-        return self.output_schema.dump(instituicao)
+        return self._serialize(self.repository.update(id, dados))
 
     def delete(self, id):
         return self.repository.delete(id)
-
 
     def indicadores(self, co_uf):
         return self.repository.indicadores(co_uf)

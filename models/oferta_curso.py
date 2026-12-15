@@ -3,8 +3,8 @@ from marshmallow import Schema, fields, validate
 from sqlalchemy import Integer, DateTime, ForeignKey, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from helpers.database import db
-from models.cursoProfissional import CursoProfissional, CursoProfissionalResponseSchema
-from models.instituicaoEnsino import InstituicaoEnsino
+from models.curso_profissional import CursoProfissional, CursoProfissionalResponseSchema
+from models.instituicao_ensino import InstituicaoEnsino
 
 
 class OfertaCurso(db.Model):

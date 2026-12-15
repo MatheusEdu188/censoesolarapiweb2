@@ -5,8 +5,8 @@ from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError as DatabaseError, IntegrityError
 from helpers.database import db
 
-from services.instituicaoEnsinoService import InstituicaoEnsinoService
-from models.instituicaoEnsino import InstituicaoEnsinoSchema
+from services.instituicao_ensino_service import InstituicaoEnsinoService
+from models.instituicao_ensino import InstituicaoEnsinoSchema
 from models.paginacao import PaginacaoSchema
 from helpers.loggers import logger
 

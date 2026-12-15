@@ -1,1 +1,1 @@
-https://github.com/MatheusEdu188/CensoEscolarData.git
+https://github.com/MatheusEdu188/CensoEscolarData/tree/Sqlalchemy

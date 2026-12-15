@@ -1,8 +1,8 @@
 from sqlalchemy import select, func
 from sqlalchemy.orm import joinedload
 from helpers.database import db
-from models.cursoProfissional import CursoProfissional
-from models.ofertaCurso import OfertaCurso
+from models.curso_profissional import CursoProfissional
+from models.oferta_curso import OfertaCurso
 
 
 class OfertaCursoRepository:
@@ -39,7 +39,7 @@ class OfertaCursoRepository:
             db.session.add(oferta)
         else:
             oferta.deleted_at = None
-            from models.ofertaCurso import OfertaCursoSchema
+            from models.oferta_curso import OfertaCursoSchema
             for campo in OfertaCursoSchema().fields:
                 setattr(oferta, campo, 0)
         for campo, valor in dados.items():
@@ -52,7 +52,7 @@ class OfertaCursoRepository:
             anterior = self.findById(oferta.instituicao_id, curso_novo.id, incluir_removidos=True)
             if anterior is not None:
                 # Reaproveita o vínculo removido para respeitar a chave única.
-                from models.ofertaCurso import OfertaCursoSchema
+                from models.oferta_curso import OfertaCursoSchema
                 for campo in OfertaCursoSchema().fields:
                     setattr(anterior, campo, getattr(oferta, campo))
                 oferta.deleted_at = func.now()

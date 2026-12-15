@@ -3,7 +3,7 @@ from flask_restful import Resource
 from sqlalchemy.exc import SQLAlchemyError
 from helpers.database import db
 from helpers.loggers import logger
-from services.instituicaoEnsinoService import InstituicaoEnsinoService
+from services.instituicao_ensino_service import InstituicaoEnsinoService
 
 
 class IndicadoresResource(Resource):

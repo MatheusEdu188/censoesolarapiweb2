@@ -1,14 +1,18 @@
 from sqlalchemy import select, func
 from helpers.database import db
-from models.instituicaoEnsino import InstituicaoEnsino
+from models.instituicao_ensino import InstituicaoEnsino
 
 
 class InstituicaoEnsinoRepository:
     def findAll(self, page=1, per_page=10):
-        return db.session.scalars(select(InstituicaoEnsino)
+        consulta = (
+            select(InstituicaoEnsino)
             .where(InstituicaoEnsino.deleted_at.is_(None))
             .order_by(InstituicaoEnsino.id)
-            .offset((page - 1) * per_page).limit(per_page)).all()
+            .offset((page - 1) * per_page)
+            .limit(per_page)
+        )
+        return db.session.scalars(consulta).all()
 
     def findById(self, id):
         return db.session.scalar(select(InstituicaoEnsino).where(
@@ -58,6 +62,3 @@ class InstituicaoEnsinoRepository:
             func.coalesce(func.sum(i.qt_mat_bas), 0).label("qt_matricula"),
         ).where(i.co_municipio == co_municipio, i.nu_ano_censo == 2025, i.deleted_at.is_(None))
         return dict(db.session.execute(consulta).mappings().one())
-
-
-#TODO escrever DML destes 2 metodos de indicadores, e explicar coalesce

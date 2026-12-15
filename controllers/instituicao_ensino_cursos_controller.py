@@ -5,10 +5,12 @@ from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from helpers.database import db
 from helpers.loggers import logger
-from models.ofertaCurso import CadastroOfertaSchema
-from services.instituicaoEnsinoCursosService import (
+from models.oferta_curso import CadastroOfertaSchema
+from services.instituicao_ensino_cursos_service import (
     InstituicaoEnsinoCursosService, CursoConflito, CursoDadosInvalidos,
 )
+
+
 
 
 def tratar_erros(metodo):
@@ -42,6 +44,10 @@ def ler_dados(partial=False):
     return CadastroOfertaSchema().load(dados, partial=partial)
 
 
+
+
+
+
 class InstituicaoEnsinoCursosController(Resource):
     @tratar_erros
     def get(self, id):
@@ -60,6 +66,9 @@ class InstituicaoEnsinoCursosController(Resource):
         return curso, 201
 
 
+
+
+
 class InstituicaoEnsinoCursoController(Resource):
     @tratar_erros
     def get(self, id, curso_id):
@@ -67,6 +76,11 @@ class InstituicaoEnsinoCursoController(Resource):
         if curso is None:
             return {"mensagem": "Instituição ou curso não encontrado"}, 404
         return curso, 200
+
+
+
+
+
 
     @tratar_erros
     def put(self, id, curso_id):
@@ -76,8 +90,29 @@ class InstituicaoEnsinoCursoController(Resource):
             return {"mensagem": "Instituição ou curso não encontrado"}, 404
         return curso, 200
 
+
+
+
+
     def patch(self, id, curso_id):
         return self.put(id, curso_id)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     @tratar_erros
     def delete(self, id, curso_id):

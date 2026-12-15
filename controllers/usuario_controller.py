@@ -3,7 +3,7 @@ from flask import request
 from flask_restful import Resource
 from psycopg2 import Error as DatabaseError
 
-from services.usuarioService import UsuarioService
+from services.usuario_service import UsuarioService
 
 class UsuariosResource(Resource):
 
