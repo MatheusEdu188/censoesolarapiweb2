@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ambiente virtual
 .venv/
 venv/
@@ -24,3 +25,16 @@ __pycache__/
 # Configurações locais do editor
 .vscode/
 *.log.*
+=======
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+*.lock
+>>>>>>> origin/Sqlachemy
