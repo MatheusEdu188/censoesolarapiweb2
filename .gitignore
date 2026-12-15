@@ -1,0 +1,26 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs e bancos
+*.log
+*.db
+
+# Dados exportados
+*.csv
+
+# Testes e ferramentas
+.pytest_cache/
+.mypy_cache/
+# Configurações locais do editor
+.vscode/
+*.log.*
